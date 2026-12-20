@@ -64,7 +64,11 @@ The Markov Chain beats BPR-MF on both metrics, so order matters in this dataset.
 **Phase 1: item to Semantic ID.**
 
 ```
-item title + description  ->  sentence-t5-base embedding  ->  RQ-VAE (residual quantization)  ->  Semantic ID, e.g. (5, 25, 55)
+title + features + categories + description
+  ->  sentence-t5-base embedding (768-d)
+  ->  PCA to 128-d
+  ->  3-level residual quantization (FAISS, 256 codes per level)
+  ->  Semantic ID, e.g. (173, 371, 625): instrument family -> guitar type -> specific model
 ```
 
 Similar products share ID prefixes, so the model can relate a Fender Stratocaster to a Gibson Les Paul even if they never appear together in training. This helps with sparse, long-tail items.
@@ -84,7 +88,7 @@ Similar products share ID prefixes, so the model can relate a Fender Stratocaste
 
 ## 4. Uncertainty-aware hybrid
 
-When TIGER is unsure, its answer is often wrong. Several confidence scores were computed from the model's output probabilities; **self-certainty** (Kang et al., 2025) correlated best with accuracy.
+When TIGER is unsure, its answer is often wrong. During beam search, the per-step logits of every beam are saved, and several confidence scores are computed from them: maximum softmax probability (MSP), negative entropy and **self-certainty** (Kang et al., 2025). Self-certainty correlated best with accuracy, and the first code level (the coarse category) carries the strongest signal.
 
 ![Confidence vs. accuracy](figures/confidence_vs_accuracy.png)
 
@@ -118,7 +122,7 @@ Popular-item fallback and higher thresholds (5–20%) were also tested; they rep
 1. `pip install -r requirements.txt`
 2. Run the notebook from the top. It downloads the Musical Instruments reviews and metadata from the Amazon Reviews 2023 site, then reproduces the analysis, preprocessing and both baselines.
 
-TIGER itself was trained with an open-source generative-recommendation framework, and its training code, checkpoint and inference outputs are not included here. The TIGER sections of the notebook show the saved results of that run.
+TIGER itself was trained with the GenRec codebase, a PyTorch framework for generative recommendation (`python main.py --model TIGER --dataset AmazonReviews2023`), on a separate GPU server. Its training code, checkpoint and inference outputs are not included here. The TIGER sections of the notebook show the saved results of that run.
 
 ## References
 
