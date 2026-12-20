@@ -8,7 +8,9 @@ A generative sequential recommender built on **TIGER** (Transformer Index for GE
 
 `Python` `PyTorch` `Transformers` `Sentence-T5` `pandas` `matplotlib`
 
-**[▶ Watch the project presentation](https://drive.google.com/file/d/1QkEATn7gYAaJS_ZmEpQvBeDO-RNmJtS6/view?usp=sharing)** · [Notebook](tiger_generative_recommender.ipynb)
+**[▶ Watch the project presentation](https://youtu.be/4JW6tGAiO2w)** (about 21 minutes: data analysis, baselines, TIGER and the hybrid strategy) · [Notebook](tiger_generative_recommender.ipynb)
+
+[![Project presentation](https://img.youtube.com/vi/4JW6tGAiO2w/hqdefault.jpg)](https://youtu.be/4JW6tGAiO2w)
 
 ## Highlights
 
