@@ -1,0 +1,10 @@
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+data/
+cache/
+results/
+confidence_results/
+*.jsonl.gz
+*.xlsx
+*.pth
