@@ -4,6 +4,8 @@ A generative sequential recommender built on **TIGER** (Transformer Index for GE
 
 **Team project** (four members), completed by Yuting Zhou together with teammates.
 
+**My contributions:** exploratory data analysis, evaluation design (Recall@10 / NDCG@10), and the BPR-MF and Markov Chain baselines with their comparison.
+
 `Python` `PyTorch` `Transformers` `Sentence-T5` `pandas` `matplotlib`
 
 **[▶ Watch the project presentation](https://drive.google.com/file/d/1QkEATn7gYAaJS_ZmEpQvBeDO-RNmJtS6/view?usp=sharing)** · [Notebook](tiger_generative_recommender.ipynb)
