@@ -64,6 +64,8 @@ The original TIGER paper reports Recall@10 between 0.04 and 0.07 and NDCG@10 bet
 
 ![Baseline comparison](figures/baseline_comparison.png)
 
+*Early evaluation run. The final evaluation gave the Markov Chain 0.0390 / 0.0235, as in [Results](#results).*
+
 The Markov Chain beats BPR-MF on both metrics, so order matters in this dataset. That motivated a stronger sequence model.
 
 ## 3. TIGER
@@ -112,7 +114,7 @@ Popular-item fallback and higher thresholds (5–20%) were also tested; they rep
 
 ## Limitations
 
-- The baselines were scored on a random sample of 1,000 test users, while TIGER was scored on all 57,439 users in its own processed split, so the comparison is indicative rather than exact. The Markov Chain score also varies between runs: an earlier run shown in our presentation gave Recall@10 0.0490 and NDCG@10 0.0326. The table uses the final evaluation.
+- The baselines were scored on a random sample of 1,000 test users, while TIGER was scored on all 57,439 users in its own processed split, so the comparison is indicative rather than exact. The Markov Chain score also varies between runs: an early run, shown in the baseline chart above, gave Recall@10 0.0490 and NDCG@10 0.0326. The table uses the final evaluation.
 - The 1% fallback threshold was chosen on the same test predictions it is reported on, so its gain may be slightly optimistic.
 - All results are offline; real users may behave differently.
 - The hybrid improves overall NDCG@10 only slightly, since it touches 1% of predictions.
