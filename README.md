@@ -4,7 +4,10 @@ A generative sequential recommender built on **TIGER** (Transformer Index for GE
 
 **Team project** (four members), completed by Yuting Zhou together with teammates.
 
-**My contributions:** exploratory data analysis, evaluation design (Recall@10 / NDCG@10), and the BPR-MF and Markov Chain baselines with their comparison.
+**My contributions (Yuting Zhou):**
+- Exploratory data analysis, from 3.0M raw reviews to 539K filtered interactions
+- Evaluation design (Recall@10 / NDCG@10)
+- The BPR-MF and Markov Chain baselines and their comparison, which showed that purchase order matters and motivated the move to a sequence model
 
 `Python` `PyTorch` `Transformers` `Sentence-T5` `pandas` `matplotlib`
 
@@ -15,7 +18,7 @@ A generative sequential recommender built on **TIGER** (Transformer Index for GE
 ## Highlights
 
 - **Generative recommendation:** items become Semantic IDs (a pretrained sentence encoder plus residual quantization), and a 13.38M-parameter encoder-decoder Transformer generates the next item's ID with beam search.
-- **Beats both baselines:** Recall@10 of **0.0594** and NDCG@10 of **0.0316**, versus 0.0340 / 0.0182 for BPR-MF and 0.0390 / 0.0235 for a first-order Markov Chain.
+- **Higher scores than both baselines:** Recall@10 of **0.0594** and NDCG@10 of **0.0316**, versus 0.0340 / 0.0182 for BPR-MF and 0.0390 / 0.0235 for a first-order Markov Chain. The baselines were scored on a 1,000-user sample, so the comparison is indicative (see [Limitations](#limitations)).
 - **Uncertainty-aware hybrid:** a self-certainty score flags the 1% least confident predictions and hands them to item-item collaborative filtering, which nearly doubles NDCG@10 on those cases (0.0119 → 0.0234).
 - **Data analysis at scale:** 3.0M raw reviews and 213K products, filtered to 539K interactions from 59,941 users on 25,528 items.
 
