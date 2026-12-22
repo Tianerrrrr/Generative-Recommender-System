@@ -75,7 +75,7 @@ title + features + categories + description
   ->  sentence-t5-base embedding (768-d)
   ->  PCA to 128-d
   ->  3-level residual quantization (FAISS, 256 codes per level)
-  ->  Semantic ID, e.g. (173, 371, 625): instrument family -> guitar type -> specific model
+  ->  Semantic ID, e.g. (172, 114, 112): coarse -> medium -> fine, plus a 4th code that separates items sharing the same three
 ```
 
 Similar products share ID prefixes, so the model can relate a Fender Stratocaster to a Gibson Les Paul even if they never appear together in training. This helps with sparse, long-tail items.
@@ -108,11 +108,12 @@ When TIGER is unsure, its answer is often wrong. During beam search, the per-ste
 | TIGER overall | 0.0316 |
 | TIGER with CF fallback, overall | 0.0317 |
 
-Popular-item fallback and higher thresholds (5–20%) were also tested; they replaced too many good predictions. The overall gain is small because only 1% of predictions change, but the fallback reliably fixes the worst cases.
+Popular-item fallback and higher thresholds (5–20%) were also tested; they replaced too many good predictions. The overall gain is small because only 1% of predictions (575 users) change.
 
 ## Limitations
 
-- The baselines were scored on a random sample of 1,000 test users, while TIGER was scored on all 57,439 users in its own processed split, so the comparison is indicative rather than exact.
+- The baselines were scored on a random sample of 1,000 test users, while TIGER was scored on all 57,439 users in its own processed split, so the comparison is indicative rather than exact. The Markov Chain score also varies between runs: an earlier run shown in our presentation gave Recall@10 0.0490 and NDCG@10 0.0326. The table uses the final evaluation.
+- The 1% fallback threshold was chosen on the same test predictions it is reported on, so its gain may be slightly optimistic.
 - All results are offline; real users may behave differently.
 - The hybrid improves overall NDCG@10 only slightly, since it touches 1% of predictions.
 
